@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram - Sign Up</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="signup-page">
+    <div class="container-auth">
+        <div class="auth-wrapper">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <div class="logo">
+                    <svg viewBox="0 0 240 240" width="120" height="120">
+                        <circle cx="120" cy="120" r="120" fill="#0088cc"/>
+                        <path d="M81.229,128.772l14.237,39.406s1.78,3.532,3.555,3.532c1.992,0,10.428,-10.156,12.386,-12.579l18.03,16.355s2.137,1.779,3.179,1.779c1.335,0,2.23,-1.04,2.231,-2.231l6.584,-75.231c0.961,-11.231,-1.314,-15.894,-15.894,-15.894H37.001c-14.579,0,-16.231,4.662,-15.894,15.894l6.222,75.231c0.961,1.191,1.857,2.231,3.191,2.231s3.022,-1.779,3.022,-1.779l18.03,-16.355c2.164,2.423,10.461,12.579,12.386,12.579c1.544,0,3.548,-3.532,3.548,-3.532l14.237,-39.406C103.764,125.513,81.229,128.772,81.229,128.772z" fill="white"/>
+                    </svg>
+                </div>
+                <h1>Telegram</h1>
+                <p>Create Your Account</p>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="auth-form-container">
+                <!-- Alerts -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form method="POST" class="auth-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="first_name" placeholder="John" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input type="text" id="last_name" name="last_name" placeholder="Doe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="@username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm your password" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+
+                <div class="auth-links">
+                    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

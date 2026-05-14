@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg viewBox="0 0 240 240" width="40" height="40">
+                        <circle cx="120" cy="120" r="120" fill="#0088cc"/>
+                        <path d="M81.229,128.772l14.237,39.406s1.78,3.532,3.555,3.532c1.992,0,10.428,-10.156,12.386,-12.579l18.03,16.355s2.137,1.779,3.179,1.779c1.335,0,2.23,-1.04,2.231,-2.231l6.584,-75.231c0.961,-11.231,-1.314,-15.894,-15.894,-15.894H37.001c-14.579,0,-16.231,4.662,-15.894,15.894l6.222,75.231c0.961,1.191,1.857,2.231,3.191,2.231s3.022,-1.779,3.022,-1.779l18.03,-16.355c2.164,2.423,10.461,12.579,12.386,12.579c1.544,0,3.548,-3.532,3.548,-3.532l14.237,-39.406C103.764,125.513,81.229,128.772,81.229,128.772z" fill="white"/>
+                    </svg>
+                </div>
+                <h2>Telegram</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{{ url_for('dashboard') }}" class="nav-item active">Chats</a>
+                <a href="#" class="nav-item">Contacts</a>
+                <a href="#" class="nav-item">Settings</a>
+            </nav>
+        </div>
+
+        <div class="main-content">
+            <div class="content-header">
+                <h1>Welcome to Telegram, {{ current_user.first_name }}!</h1>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Logout</a>
+            </div>
+
+            <!-- Alerts -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="users-section">
+                <h2>Registered Users</h2>
+                <div class="users-grid">
+                    {% for user in users %}
+                    <div class="user-card">
+                        <div class="user-avatar">{{ user.first_name[0]|upper }}{{ user.last_name[0]|upper }}</div>
+                        <h3>{{ user.first_name }} {{ user.last_name }}</h3>
+                        <p class="username">@{{ user.username }}</p>
+                        <p class="phone">{{ user.phone }}</p>
+                        <p class="email">{{ user.email }}</p>
+                        <p class="joined">Joined: {{ user.created_at.strftime('%Y-%m-%d') }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
